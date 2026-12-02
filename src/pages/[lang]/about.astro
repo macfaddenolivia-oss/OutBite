@@ -40,9 +40,8 @@ const reviews = reviewData.reviews.map((r) => ({
       : t(`sourcesPage.reviews.status.${r.status}`),
 }));
 
-// "Olivia Macfadden" and "Michael Johansson, PhD" become links (text only, no branding).
-const [madeStart, madeRest] = text.made.text.split(text.made.nameText);
-const [madeBefore, madeAfter] = madeRest.split(text.made.linkText);
+// "Olivia Macfadden" becomes a link (text only, no branding).
+const [madeStart, madeAfter] = text.made.text.split(text.made.nameText);
 ---
 
 <BaseLayout lang={lang} title={title} description={text.intro}>
@@ -94,7 +93,7 @@ const [madeBefore, madeAfter] = madeRest.split(text.made.linkText);
     <section class="asec" aria-labelledby="made-heading">
       <h2 id="made-heading">{text.made.heading}</h2>
       <p>
-        {madeStart}<a href={content.links.macfadden}>{text.made.nameText}</a>{madeBefore}<a href={content.links.johansson}>{text.made.linkText}</a>{madeAfter}
+        {madeStart}<a href={content.links.macfadden}>{text.made.nameText}</a>{madeAfter}
       </p>
     </section>
 
