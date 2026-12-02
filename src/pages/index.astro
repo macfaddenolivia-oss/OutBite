@@ -1,10 +1,13 @@
 ---
 // The bare root URL ("/"). Sends visitors to their browser's language if we
 // have it, otherwise the default language. Without JavaScript, the meta
-// refresh and the visible links still work.
+// refresh and the visible links still work. For search engines it points to the default
+// language's home page as canonical, with the home page's hreflang links; it is not in the
+// sitemap.
 import { assetPath, defaultLocale, locales, localizePath, siteName } from '../i18n';
 
 const defaultHref = localizePath(defaultLocale);
+const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
 const available = Object.fromEntries(locales.map((l) => [l.code, localizePath(l.code)]));
 ---
 
@@ -14,7 +17,9 @@ const available = Object.fromEntries(locales.map((l) => [l.code, localizePath(l.
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{siteName}</title>
-    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={absolute(defaultHref)} />
+    {locales.map((l) => <link rel="alternate" hreflang={l.meta.htmlLang} href={absolute(localizePath(l.code))} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(defaultHref)} />
     <link rel="icon" href={assetPath('brand/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={assetPath('brand/outbite-mark-180.png')} sizes="180x180" />
     <link rel="manifest" href={assetPath('manifest.webmanifest')} />

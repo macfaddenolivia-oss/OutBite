@@ -203,16 +203,19 @@
     },
     "dengue": {
       "title": "Dengue",
+      "headTitle": "Dengue",
       "nav": "Dengue",
       "summary": "How dengue spreads, its symptoms and when to get care, pregnancy, and local data."
     },
     "zika": {
       "title": "Zika",
+      "headTitle": "Zika",
       "nav": "Zika",
       "summary": "How Zika spreads, its symptoms and when to get care, pregnancy, and local data."
     },
     "chikungunya": {
       "title": "Chikungunya",
+      "headTitle": "Chikungunya",
       "nav": "Chikungunya",
       "summary": "How chikungunya spreads, its symptoms and when to get care, pregnancy, and local data."
     },

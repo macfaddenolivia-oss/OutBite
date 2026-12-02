@@ -2,7 +2,9 @@
 // The frame around every page: <head>, alert banner, header, main, footer.
 // Also: the chosen text size (applied in <head> before the page draws), the social
 // preview tags (og:/twitter:, URLs built from siteUrl in src/config/site.json, with the
-// placeholder https://outbite.example until it is set). Pages don't show a "Last reviewed"
+// placeholder https://outbite.example until it is set), the canonical URL, and hreflang links
+// to the page in every language (x-default: the default language). Search engines may index
+// every page, preview or not (the preview banner is separate). Pages don't show a "Last reviewed"
 // date; review dates are tracked in the content files for npm run due-for-review.
 import '../styles/fonts.css';
 import '../styles/tokens.css';
@@ -14,7 +16,6 @@ import Footer from '../components/Footer.astro';
 import VisitCounter from '../components/VisitCounter.astro';
 import { assetPath, defaultLocale, getLocale, locales, localizePath, siteAddress, siteName, switchLocalePath, useTranslations } from '../i18n';
 import { STORAGE } from '../lib/storage';
-import site from '../config/site.json';
 
 interface Props {
   lang: string;
@@ -48,7 +49,8 @@ const shareDescription = description ?? t('social.description');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
-    {(noindex || site.preview === true) && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {!langLinksHome && <link rel="canonical" href={absolute(pathname)} />}
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href={assetPath('brand/favicon.svg')} type="image/svg+xml" />

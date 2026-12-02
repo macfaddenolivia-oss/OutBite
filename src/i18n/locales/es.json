@@ -205,16 +205,19 @@
     },
     "dengue": {
       "title": "Dengue",
+      "headTitle": "Dengue: transmisión, síntomas y atención",
       "nav": "Dengue",
       "summary": "Cómo se transmite el dengue, sus síntomas y cuándo buscar atención, el embarazo y los datos locales."
     },
     "zika": {
       "title": "Zika",
+      "headTitle": "Zika: transmisión, síntomas y atención",
       "nav": "Zika",
       "summary": "Cómo se transmite el zika, sus síntomas y cuándo buscar atención, el embarazo y los datos locales."
     },
     "chikungunya": {
       "title": "Chikungunya",
+      "headTitle": "Chikungunya: transmisión, síntomas y atención",
       "nav": "Chikungunya",
       "summary": "Cómo se transmite el chikungunya, sus síntomas y cuándo buscar atención, el embarazo y los datos locales."
     },

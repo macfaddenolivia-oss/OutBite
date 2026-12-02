@@ -70,8 +70,13 @@ These settings are in `src/config/site.json`.
 
 - **`preview`**: `true` while experts are still checking the site. Every page then shows a
   banner that can't be closed ("Preview: this site is still being checked by experts…",
-  text in `src/config/alert.json` under `preview`), carries a `noindex` tag, and
-  `robots.txt` asks search engines to stay out. Set it to `false` at launch.
+  text in `src/config/alert.json` under `preview`). Set it to `false` to remove the
+  banner. It does not affect search engines: pages carry no `noindex` tag, and
+  `robots.txt` allows crawling and names the sitemap,
+  `https://outbite.org/sitemap-index.xml` (made by `@astrojs/sitemap` at build time:
+  every page in both languages, not the bare `/` or the 404 page). Each page has a
+  canonical URL and `hreflang` links to its English and Spanish versions, plus
+  `x-default` (English).
 - **`siteUrl`**: the site's address without a trailing slash,
   `"https://outbite.org"`. Its path must match `base` in
   `astro.config.mjs`. The QR codes on the printables, the links inside the ready-made

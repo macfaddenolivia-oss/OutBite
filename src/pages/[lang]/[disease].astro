@@ -89,7 +89,7 @@ const rowLabel = (row: (typeof rows)[number]) =>
 const cardOrder = [disease, ...DISEASES.filter((d) => d !== disease)];
 ---
 
-<BaseLayout lang={lang} title={title} description={text.intro}>
+<BaseLayout lang={lang} title={t(`pages.${disease}.headTitle`)} description={text.intro}>
   <!-- 1. Top -->
   <div class="dhero">
     <div class="container dhero__grid">
