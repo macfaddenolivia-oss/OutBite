@@ -12,4 +12,6 @@ export const STORAGE = {
   textSize: 'outbite.textSize',
   /** The alert banner the ✕ hid: a short fingerprint of its text, so a new alert shows again. */
   alertDismissed: 'outbite.alertDismissed',
+  /** Spanish pages' note about the Spanish review: "1" once closed with ✕. */
+  languageNoteDismissed: 'outbite.languageNoteDismissed',
 } as const;

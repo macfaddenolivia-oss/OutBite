@@ -11,10 +11,9 @@ public data. It is built with [Astro](https://astro.build) as a static site.
 
 ## Status
 
-**Preview.** The site is published as a preview at
-<https://outbite.org/> while its content awaits expert review
-(clinician, entomologist and native Spanish speaker). Don’t rely on it for health decisions
-yet.
+**Live** at <https://outbite.org/>. The English content has been reviewed by experts; a
+review of the Spanish text is planned. Spanish pages show a slim note saying the Spanish
+review is in progress (see "Alert banner" below).
 
 ## Install and build
 
@@ -68,10 +67,9 @@ at `https://macfaddenolivia-oss.github.io/OutBite/`: the 404 page sends any old
 
 These settings are in `src/config/site.json`.
 
-- **`preview`**: `true` while experts are still checking the site. Every page then shows a
-  banner that can't be closed ("Preview: this site is still being checked by experts…",
-  text in `src/config/alert.json` under `preview`). Set it to `false` to remove the
-  banner. It does not affect search engines: pages carry no `noindex` tag, and
+- **`preview`**: `false` since launch. `true` shows a banner on every page that can't be
+  closed ("Preview: this site is still being checked by experts…", text in
+  `src/config/alert.json` under `preview`). It does not affect search engines: pages carry no `noindex` tag, and
   `robots.txt` allows crawling and names the sitemap,
   `https://outbite.org/sitemap-index.xml` (made by `@astrojs/sitemap` at build time:
   every page in both languages, not the bare `/` or the 404 page). Each page has a
@@ -133,6 +131,11 @@ time zone, e.g. `2026-11-30T23:59:00-04:00`). The banner disappears automaticall
 `expires`, even if the site isn't rebuilt. `link.href` can be a site path like
 `/tools/checklist/` (the language prefix is added for you) or a full `https://` address.
 While `preview` is `true` in `src/config/site.json`, the preview banner shows instead.
+
+`languageNote` in the same file is a slim note for one language's pages only (now Spanish:
+"La revisión del texto en español por expertos está en proceso."). Visitors can close it
+with ✕, and it stays closed for them (`outbite.languageNoteDismissed`, listed on the
+Privacy page). Delete the language's line to remove it.
 
 ## License
 

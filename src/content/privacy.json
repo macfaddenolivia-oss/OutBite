@@ -1,7 +1,7 @@
 {
   "id": "privacy",
   "lastReviewed": "2026-10-20",
-  "lastUpdated": "2026-10-20",
+  "lastUpdated": "2026-12-02",
   "claims": {
     "noCookies": true
   },
@@ -22,6 +22,9 @@
     },
     {
       "key": "outbite.alertDismissed"
+    },
+    {
+      "key": "outbite.languageNoteDismissed"
     }
   ],
   "text": {
@@ -58,7 +61,8 @@
           "outbite.protect.audiences": "Protect page: your “Show first” choices.",
           "skipgc": "The “Don’t count my visits” choice on this page.",
           "outbite.textSize": "Text size: the size you chose with the “Text size” buttons.",
-          "outbite.alertDismissed": "Alert banner: that you closed the current alert with ✕ (a new alert shows again)."
+          "outbite.alertDismissed": "Alert banner: that you closed the current alert with ✕ (a new alert shows again).",
+          "outbite.languageNoteDismissed": "Spanish pages: that you closed the note about the Spanish review with ✕."
         },
         "outro": "These never leave this device. To remove them, clear this site’s data in your browser’s settings. The checklist and the Protect page also have their own Clear buttons."
       },
@@ -116,7 +120,8 @@
           "outbite.protect.audiences": "Página Protégete: tus opciones de “Mostrar primero”.",
           "skipgc": "La opción “No contar mis visitas” de esta página.",
           "outbite.textSize": "Tamaño del texto: el tamaño que escogiste con los botones de “Tamaño del texto”.",
-          "outbite.alertDismissed": "Aviso: que cerraste el aviso actual con ✕ (un aviso nuevo se vuelve a mostrar)."
+          "outbite.alertDismissed": "Aviso: que cerraste el aviso actual con ✕ (un aviso nuevo se vuelve a mostrar).",
+          "outbite.languageNoteDismissed": "Páginas en español: que cerraste con ✕ la nota sobre la revisión del texto en español."
         },
         "outro": "Estos datos nunca salen de este dispositivo. Para borrarlos, borra los datos de este sitio en la configuración de tu navegador. La lista semanal y la página Protégete también tienen su propio botón para borrar."
       },

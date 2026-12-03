@@ -12,6 +12,9 @@
       "es": "Usa la lista semanal"
     }
   },
+  "languageNote": {
+    "es": "La revisión del texto en español por expertos está en proceso."
+  },
   "preview": {
     "label": {
       "en": "Preview",

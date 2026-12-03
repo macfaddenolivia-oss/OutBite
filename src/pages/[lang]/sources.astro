@@ -14,13 +14,13 @@
 //    in. The full data source list is a <details> that is open without JavaScript.
 //    The "checks" wording switches to "Twice a day…" once dailyUpdatesScheduled is true
 //    in src/config/site.json (see README.md).
-// 4. How content is reviewed: statuses from src/content/reviews.json.
+// 4. How content is reviewed: two short lines (sourcesPage.reviews.lines), no reviewer names
+//    or specialties. Review dates are tracked in the content files (npm run due-for-review).
 // Text: sourcesPage.* in the translation files.
 import ActionRow from '../../components/ActionRow.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badge from '../../components/Badge.astro';
 import Genus from '../../components/Genus.astro';
-import reviewData from '../../content/reviews.json';
 import site from '../../config/site.json';
 import { caseData, formatDate, noticeData, postedByCdc } from '../../lib/cases';
 import { sources } from '../../lib/suggestions';
@@ -62,17 +62,6 @@ const flow = [
   { title: page.numbers.shows.title, text: t('sourcesPage.numbers.shows.text', { date: weekEnding, posted: postedByCdc(t, htmlLang) }) },
 ];
 
-const monthYear = (ym: string) =>
-  new Intl.DateTimeFormat(htmlLang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ym}-01T00:00:00Z`));
-const reviews = reviewData.reviews.map((r) => ({
-  ...r,
-  name: t(`sourcesPage.reviews.items.${r.id}.name`),
-  scope: t(`sourcesPage.reviews.items.${r.id}.scope`),
-  statusText:
-    r.status === 'done' && r.doneDate
-      ? t('sourcesPage.reviews.status.done', { date: monthYear(r.doneDate) })
-      : t(`sourcesPage.reviews.status.${r.status}`),
-}));
 ---
 
 <BaseLayout lang={lang} title={t('pages.sources.title')} description={page.intro}>
@@ -205,20 +194,7 @@ const reviews = reviewData.reviews.map((r) => ({
     <!-- 4. How content is reviewed -->
     <section class="ssec" id={ids.reviews} aria-labelledby="reviews-heading">
       <h2 id="reviews-heading" class="ssec__heading">{page.reviews.heading}</h2>
-      <p class="ssec__lead">{page.reviews.lead}</p>
-      <ul class="reviews">
-        {
-          reviews.map((r) => (
-            <li class="reviews__row">
-              <span class="reviews__what">
-                <strong class="reviews__name">{r.name}</strong>
-                <span class="reviews__scope">{r.scope}</span>
-              </span>
-              <span class={`reviews__status reviews__status--${r.status}`}>{r.statusText}</span>
-            </li>
-          ))
-        }
-      </ul>
+      {(page.reviews.lines as string[]).map((line) => <p class="ssec__lead">{line}</p>)}
     </section>
   </div>
 </BaseLayout>
@@ -424,46 +400,4 @@ const reviews = reviewData.reviews.map((r) => ({
     margin-top: var(--space-2);
   }
 
-  /* Reviews: one row each, status tag on the right. */
-  .reviews {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .reviews__row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-2) var(--space-4);
-    padding-block: var(--space-3);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  /* min-width: 0 lets the name shrink (WebKit otherwise keeps it at its longest line);
-     on a narrow screen at larger text the status wraps under it instead of past the edge. */
-  .reviews__what {
-    display: grid;
-    min-width: 0;
-  }
-
-  .reviews__scope {
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-
-  .reviews__status {
-    flex: none;
-    padding: 0.15em 0.6em;
-    background: var(--color-tag-bg);
-    color: var(--color-tag-text);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-display);
-  }
-
-  .reviews__status--done {
-    background: var(--color-chip-bg);
-    color: var(--color-chip-text);
-  }
 </style>

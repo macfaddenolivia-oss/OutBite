@@ -7,6 +7,6 @@
   "defaultLocale": "en",
   "siteUrl": "https://outbite.org",
   "dailyUpdatesScheduled": true,
-  "preview": true,
+  "preview": false,
   "GOATCOUNTER_CODE": "outbite"
 }

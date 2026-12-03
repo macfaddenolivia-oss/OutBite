@@ -440,26 +440,10 @@
     },
     "reviews": {
       "heading": "How content is reviewed",
-      "lead": "Expert reviews are planned. We’ll mark each review done only when it’s finished.",
-      "items": {
-        "clinician": {
-          "name": "Clinician review",
-          "scope": "Health and symptom content"
-        },
-        "entomologist": {
-          "name": "Entomologist review",
-          "scope": "Mosquito facts and drawings"
-        },
-        "spanish": {
-          "name": "Spanish review",
-          "scope": "All Spanish text"
-        }
-      },
-      "status": {
-        "planned": "Planned",
-        "in-progress": "In progress",
-        "done": "Done, {date}"
-      }
+      "lines": [
+        "The English content has been reviewed by experts.",
+        "A review of the Spanish text is planned."
+      ]
     },
     "data": {
       "items": [

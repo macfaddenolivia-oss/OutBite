@@ -13,6 +13,10 @@
 //   alert.json "preview" shows instead, on every page, with no end date and no ✕, so it
 //   can't be closed. Setting preview to false removes it. On phones (under 40rem) the
 //   short version (alert.json "preview.short") shows instead, on one line.
+// - Language note (alert.json "languageNote", one line per language; now Spanish only):
+//   a slim pale-blue note on that language's pages, with a ✕ that hides it for good on
+//   this device (STORAGE.languageNoteDismissed), checked before the note draws, so there
+//   is no flash and no gap once closed. Without JavaScript it shows without the ✕.
 import alert from '../config/alert.json';
 import site from '../config/site.json';
 import { localizePath, useTranslations, defaultLocale } from '../i18n';
@@ -38,6 +42,7 @@ const text = JSON.stringify([alert.message, alert.link]);
 let hash = 5381;
 for (let i = 0; i < text.length; i++) hash = ((hash << 5) + hash + text.charCodeAt(i)) >>> 0;
 const alertId = hash.toString(36);
+const languageNote = (alert.languageNote as Localized | undefined)?.[lang];
 ---
 
 {
@@ -50,6 +55,19 @@ const alertId = hash.toString(36);
         <p class="alert__text alert__text--short">
           <strong class="alert__label">{pick(alert.preview.short.label)}:</strong> {pick(alert.preview.short.message)}
         </p>
+      </div>
+    </section>
+  )
+}
+
+{
+  languageNote && (
+    <section class="review-note" aria-label={t('a11y.alertRegion')} data-review-note>
+      <div class="container review-note__inner">
+        <p class="review-note__text">{languageNote}</p>
+        <button type="button" class="review-note__close" aria-label={t('alert.dismiss')} data-review-note-close hidden>
+          <span aria-hidden="true">✕</span>
+        </button>
       </div>
     </section>
   )
@@ -78,7 +96,23 @@ const alertId = hash.toString(36);
   )
 }
 
-<script is:inline define:vars={{ dismissedKey: STORAGE.alertDismissed }}>
+<script is:inline define:vars={{ dismissedKey: STORAGE.alertDismissed, noteKey: STORAGE.languageNoteDismissed }}>
+  document.querySelectorAll('[data-review-note]').forEach(function (el) {
+    var closed = false;
+    try {
+      closed = localStorage.getItem(noteKey) === '1';
+    } catch (e) {}
+    if (closed) return el.remove();
+    var close = el.querySelector('[data-review-note-close]');
+    close.hidden = false;
+    close.addEventListener('click', function () {
+      try {
+        localStorage.setItem(noteKey, '1');
+      } catch (e) {}
+      el.remove();
+      document.getElementById('main').focus();
+    });
+  });
   document.querySelectorAll('[data-alert]').forEach(function (el) {
     var gone = el.dataset.expires && Date.now() > Date.parse(el.dataset.expires);
     var closed = false;
@@ -173,8 +207,65 @@ const alertId = hash.toString(36);
     display: none;
   }
 
+  /* Language note: one slim pale-blue line. The ✕ keeps a full 44px tap area, but its
+     negative margins stop it from making the bar taller. */
+  .review-note {
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-alert-info-bg);
+    color: var(--color-alert-info-text);
+    --color-focus: var(--palette-navy);
+  }
+
+  .review-note__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: 4px;
+  }
+
+  .review-note__text {
+    flex: 1;
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+
+  @media (max-width: 39.99rem) {
+    .review-note__text {
+      font-size: 0.8125rem;
+    }
+  }
+
+  .review-note__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--tap-target);
+    height: var(--tap-target);
+    margin-block: calc((var(--tap-target) - 1.5rem) / -2);
+    margin-inline-end: -0.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: var(--weight-strong);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .review-note__close:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: -3px;
+  }
+
+  .review-note__close[hidden] {
+    display: none;
+  }
+
   @media print {
-    .alert__close {
+    .alert__close,
+    .review-note {
       display: none;
     }
   }

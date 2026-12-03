@@ -442,26 +442,10 @@
     },
     "reviews": {
       "heading": "Cómo se revisa el contenido",
-      "lead": "Las revisiones de expertos están planeadas. Cada revisión aparecerá como terminada solo cuando esté lista.",
-      "items": {
-        "clinician": {
-          "name": "Revisión clínica",
-          "scope": "Contenido sobre salud y síntomas"
-        },
-        "entomologist": {
-          "name": "Revisión entomológica",
-          "scope": "Datos y dibujos de mosquitos"
-        },
-        "spanish": {
-          "name": "Revisión del español",
-          "scope": "Todo el texto en español"
-        }
-      },
-      "status": {
-        "planned": "Planificada",
-        "in-progress": "En curso",
-        "done": "Terminada, {date}"
-      }
+      "lines": [
+        "El contenido en inglés fue revisado por expertos.",
+        "Está planeada una revisión del texto en español."
+      ]
     },
     "data": {
       "items": [
