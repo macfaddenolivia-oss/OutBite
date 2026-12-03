@@ -13,7 +13,7 @@ public data. It is built with [Astro](https://astro.build) as a static site.
 
 **Live** at <https://outbite.org/>. The English content has been reviewed by experts; a
 review of the Spanish text is planned. Spanish pages show a slim note saying the Spanish
-review is in progress (see "Alert banner" below).
+review is planned (see "Alert banner" below).
 
 ## Install and build
 
@@ -133,7 +133,7 @@ time zone, e.g. `2026-11-30T23:59:00-04:00`). The banner disappears automaticall
 While `preview` is `true` in `src/config/site.json`, the preview banner shows instead.
 
 `languageNote` in the same file is a slim note for one language's pages only (now Spanish:
-"La revisión del texto en español por expertos está en proceso."). Visitors can close it
+"Está planeada una revisión del texto en español por expertos."). Visitors can close it
 with ✕, and it stays closed for them (`outbite.languageNoteDismissed`, listed on the
 Privacy page). Delete the language's line to remove it.
 
