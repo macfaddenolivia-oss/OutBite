@@ -14,13 +14,17 @@ import AlertBanner from '../components/AlertBanner.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import VisitCounter from '../components/VisitCounter.astro';
-import { assetPath, defaultLocale, getLocale, locales, localizePath, siteAddress, siteName, switchLocalePath, useTranslations } from '../i18n';
+import { assetPath, defaultLocale, getLocale, locales, localizePath, siteAddress, ownText, siteName, switchLocalePath, useTranslations } from '../i18n';
 import { STORAGE } from '../lib/storage';
 
 interface Props {
   lang: string;
   title: string;
   description?: string;
+  /** The page's name under "pages" in the locale files. If that language has a headTitle or
+   *  headDescription there, it is used in <head> (search results, shared links) instead of
+   *  title and description; the page's own heading and menu name don't change. */
+  page?: string;
   noindex?: boolean;
   /** Fixed path for visit counting (the 404 page reports "/404", never the typed address). */
   countPath?: string;
@@ -28,8 +32,10 @@ interface Props {
   langLinksHome?: boolean;
 }
 
-const { lang, title, description, noindex = false, countPath, langLinksHome = false } = Astro.props;
+const { lang, page, noindex = false, countPath, langLinksHome = false } = Astro.props;
 const langPath = (code: string) => (langLinksHome ? localizePath(code) : switchLocalePath(pathname, code));
+const title = (page && ownText(lang, `pages.${page}.headTitle`)) || Astro.props.title;
+const description = (page && ownText(lang, `pages.${page}.headDescription`)) || Astro.props.description;
 const locale = getLocale(lang);
 const t = useTranslations(lang);
 const pathname = Astro.url.pathname;

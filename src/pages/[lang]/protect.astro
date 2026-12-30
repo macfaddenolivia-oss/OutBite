@@ -28,7 +28,7 @@ const printText = printables.text[lang === 'es' ? 'es' : 'en'];
 const ratingHref = `${localizePath(lang, getPage('sources').path)}#how-we-rate-evidence`;
 ---
 
-<BaseLayout lang={lang} title={title} description={t('pages.protect.summary')}>
+<BaseLayout lang={lang} page="protect" title={title} description={t('pages.protect.summary')}>
   <div class="page-intro">
     <div class="container">
       <h1>{title}</h1>

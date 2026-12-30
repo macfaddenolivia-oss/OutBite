@@ -99,7 +99,7 @@ const otherNames = Object.fromEntries(destinations(L === 'en' ? 'es' : 'en').map
 const tripData = Object.fromEntries(tripPlaces.map((d) => [d.code, { f: d.flags, names: { [L]: d.name, [L === 'en' ? 'es' : 'en']: otherNames[d.code] } }]));
 ---
 
-<BaseLayout lang={lang} title={t('pages.printables.title')} description={t('pages.printables.summary')}>
+<BaseLayout lang={lang} page="printables" title={t('pages.printables.title')} description={t('pages.printables.summary')}>
   <div class="page-intro">
     <div class="container">
       <h1>{t('pages.printables.title')}</h1>

@@ -143,121 +143,159 @@
   "pages": {
     "home": {
       "title": "Home",
+      "headTitle": "Dengue, Zika, and chikungunya prevention",
       "nav": "Home",
       "summary": "Simple steps around your home keep mosquitoes away. They can spread dengue, Zika, and chikungunya."
     },
     "howItSpreads": {
       "title": "How it spreads",
+      "headTitle": "How dengue, Zika, and chikungunya spread",
+      "headDescription": "See how Aedes mosquitoes carry dengue, Zika, and chikungunya from person to person, and where mosquitoes breed around your home.",
       "nav": "How it spreads",
       "summary": "Follow the virus from person to mosquito to person, and explore the spots around your home where mosquitoes breed."
     },
     "protect": {
       "title": "Protect yourself and your home",
+      "headTitle": "Protect yourself from mosquito bites",
+      "headDescription": "Practical ways to prevent mosquito bites, in layers: your body, your home, your yard, and your community.",
       "nav": "Protect",
       "summary": "Practical steps in layers: your body, your home, your yard, and your community."
     },
     "community": {
       "title": "Protect your community",
+      "headTitle": "Protect your community from mosquitoes",
+      "headDescription": "Aedes mosquitoes don’t stop at property lines. How to work with neighbors, landlords, and local programs to protect more people, including you.",
       "nav": "Community",
       "summary": "Mosquitoes don't stop at property lines. Work with neighbors, landlords, and local programs."
     },
     "nearMe": {
       "title": "Is it near me?",
+      "headTitle": "Dengue, Zika, and chikungunya cases near you",
+      "headDescription": "See reported dengue, Zika, and chikungunya cases in your state or territory, on a map and in a table, from CDC data.",
       "nav": "Is it near me?",
       "summary": "Recent case counts for your state or territory, from CDC and health department data."
     },
     "sick": {
       "title": "Think you might be sick?",
+      "headTitle": "Dengue, Zika, and chikungunya: when to get care",
+      "headDescription": "Think you might have dengue, Zika, or chikungunya? What to do first, and the warning signs that mean you need care right away.",
       "nav": "I think I'm sick",
       "summary": "What to do first, and the warning signs that mean you need care right away."
     },
     "tools": {
       "title": "Tools",
+      "headTitle": "Mosquito prevention tools and checklists",
+      "headDescription": "Mosquito prevention checklists, a quiz, calendar reminders, printables, and a trip planner to help you keep up the habit.",
       "nav": "Tools",
       "summary": "Checklists, a quiz, reminders, and printables to help you keep up the habit."
     },
     "checklist": {
       "title": "Weekly mosquito check",
+      "headTitle": "Weekly mosquito checklist for home and yard",
+      "headDescription": "A quick once-a-week mosquito check of your yard, home, and routine, with a box to tick for each step.",
       "nav": "Weekly mosquito check",
       "summary": "A quick once-a-week check of your yard, home, and routine, with a box to tick for each step."
     },
     "quiz": {
       "title": "How layered is my protection?",
+      "headTitle": "Mosquito protection quiz: how layered is yours?",
+      "headDescription": "Answer 8 quick questions about mosquito protection and see your three most useful next steps. Nothing is stored or sent.",
       "nav": "How layered is my protection?",
       "summary": "Answer 8 quick questions and see your three most useful next steps. Nothing is stored or sent."
     },
     "reminders": {
       "title": "Seasonal reminders",
+      "headTitle": "Mosquito season reminders for your calendar",
+      "headDescription": "Add a weekly mosquito check and a start-of-season reminder to your own calendar. No account needed, and nothing is sent.",
       "nav": "Reminders",
       "summary": "Add a weekly check and a start-of-season reminder to your own calendar. No account needed, and nothing is sent."
     },
     "printables": {
       "title": "Printables",
+      "headTitle": "Printable mosquito flyers and checklists",
+      "headDescription": "Free mosquito printables: weekly checklist, neighbor and clean-up day flyers, “Spot the Aedes” poster, when-to-get-care card, and trip checklist.",
       "nav": "Printables",
       "summary": "Checklist, neighbor flyer, clean-up day flyer, “Spot the Aedes” poster, when-to-get-care card, and trip checklist, to print or save as a PDF."
     },
     "sources": {
       "title": "Sources and methods",
+      "headTitle": "Our sources and how we rate the evidence",
+      "headDescription": "Where Outbite’s facts on dengue, Zika, and chikungunya come from, how we rate the evidence, and how we check it.",
       "nav": "Sources",
       "summary": "Where our information comes from, how we rate the evidence, and how we check it."
     },
     "dengue": {
       "title": "Dengue",
-      "headTitle": "Dengue",
+      "headTitle": "Dengue: how it spreads, symptoms, and care",
       "nav": "Dengue",
       "summary": "How dengue spreads, its symptoms and when to get care, pregnancy, and local data."
     },
     "zika": {
       "title": "Zika",
-      "headTitle": "Zika",
+      "headTitle": "Zika: how it spreads, symptoms, and pregnancy",
       "nav": "Zika",
       "summary": "How Zika spreads, its symptoms and when to get care, pregnancy, and local data."
     },
     "chikungunya": {
       "title": "Chikungunya",
-      "headTitle": "Chikungunya",
+      "headTitle": "Chikungunya: how it spreads, symptoms, and care",
       "nav": "Chikungunya",
       "summary": "How chikungunya spreads, its symptoms and when to get care, pregnancy, and local data."
     },
     "faq": {
       "title": "Questions and answers",
+      "headTitle": "Dengue, Zika, and chikungunya questions answered",
+      "headDescription": "Short answers about dengue, Zika, and chikungunya, the mosquitoes that spread them, and travel, each with a link to its CDC or EPA source.",
       "nav": "FAQ",
       "summary": "Short answers about dengue, Zika, and chikungunya, the mosquitoes that spread them, travel, and this site. Each answer links to the CDC or EPA page it comes from."
     },
     "about": {
       "title": "About {siteName}",
+      "headTitle": "About this site: why it exists and who made it",
+      "headDescription": "Outbite is a bilingual site on preventing dengue, Zika, and chikungunya. Why it exists, who it’s for, how it’s built, and who made it.",
       "nav": "About",
       "summary": "Why Outbite exists, who it’s for, how it’s built, and who made it."
     },
     "feedback": {
       "title": "Feedback",
+      "headTitle": "Send feedback about this site",
+      "headDescription": "Tell us what’s helpful, confusing, or missing on Outbite. We read every message.",
       "nav": "Feedback",
       "summary": "Tell us what’s helpful, confusing, or missing."
     },
     "privacy": {
       "title": "Privacy",
+      "headTitle": "Privacy: what this site does and doesn’t collect",
+      "headDescription": "Outbite has no accounts, doesn’t ask for your location, and doesn’t use cookies. See what we count and what stays in your browser.",
       "nav": "Privacy",
       "summary": "Outbite has no accounts, doesn’t track your location, and doesn’t use cookies."
     },
     "travel": {
       "title": "Traveling soon?",
+      "headTitle": "Dengue, Zika, and chikungunya travel advice",
       "nav": "Traveling soon?",
       "summary": "See what CDC says about dengue, chikungunya, and Zika where you’re going, and what to do before, during, and after your trip.",
       "menu": "Travel"
     },
     "families": {
       "title": "Families with young kids",
+      "headTitle": "Mosquito bite protection for babies and kids",
+      "headDescription": "How to protect babies and young children from mosquito bites: repellent rules, netting, and toys that hold water, from CDC and EPA.",
       "nav": "Families with young kids",
       "summary": "Babies and young children need a few extra steps. Everything here follows CDC and EPA."
     },
     "detective": {
       "title": "Mosquito detective",
+      "headTitle": "Mosquito detective: can you spot an Aedes?",
+      "headDescription": "A 2-minute game: learn to tell Aedes mosquitoes, which spread dengue, Zika, and chikungunya, from common house mosquitoes.",
       "nav": "Mosquito detective",
       "menu": "Detective",
       "summary": "Can you spot an Aedes? A 2‑minute game."
     },
     "glossary": {
       "title": "Words to know",
+      "headTitle": "Dengue, Zika, and mosquito words explained",
+      "headDescription": "Plain definitions of words about dengue, Zika, chikungunya, and mosquitoes, from CDC and EPA.",
       "nav": "Words to know",
       "summary": "Plain definitions of words used on this site, from CDC and EPA.",
       "pointerQuestion": "Not sure what a word means?",

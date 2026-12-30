@@ -93,6 +93,7 @@ These settings are in `src/config/site.json`.
 |---|---|
 | Site name, tagline and the settings above | `src/config/site.json` |
 | Any interface text (menus, buttons, page titles) | `src/i18n/locales/en.json` and `es.json` |
+| Titles and descriptions for search results and shared links | `headTitle` and `headDescription` under `pages` in `en.json` and `es.json` (a page without them uses its heading and intro) |
 | Page text | `src/content/` (English and Spanish side by side in each file) |
 | The alert banner | `src/config/alert.json` (see below) |
 | Colors, fonts, spacing | `src/styles/tokens.css` (every text and background pairing must pass WCAG 2.2 AA) |

@@ -65,7 +65,7 @@ const publishers = [...new Set(sourceGroups.flatMap((g) => g.items.map((s) => s.
 const printHref = `${href('printables')}#printable-care`;
 ---
 
-<BaseLayout lang={lang} title={title} description={t('pages.sick.summary')}>
+<BaseLayout lang={lang} page="sick" title={title} description={t('pages.sick.summary')}>
   <div class="page-intro sick-intro">
     <div class="container">
       <h1>{title}</h1>

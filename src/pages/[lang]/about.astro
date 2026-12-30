@@ -31,7 +31,7 @@ const reviewLines = (getLocale(lang).messages as Record<string, any>).sourcesPag
 const [madeStart, madeAfter] = text.made.text.split(text.made.nameText);
 ---
 
-<BaseLayout lang={lang} title={title} description={text.intro}>
+<BaseLayout lang={lang} page="about" title={title} description={text.intro}>
   <div class="page-intro">
     <div class="container">
       <h1>{title}</h1>

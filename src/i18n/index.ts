@@ -71,6 +71,11 @@ export function useTranslations(lang: string) {
   };
 }
 
+/** One language's own text for a key, or undefined (no fallback to the default language). */
+export function ownText(lang: string, key: string): string | undefined {
+  return lookup(getLocale(lang).messages, key);
+}
+
 export const siteName: string = site.name;
 
 export function getTagline(lang: string): string {

@@ -48,7 +48,7 @@ const data = {
 const fileHref = (file: string) => `${href('reminders')}${file}`;
 ---
 
-<BaseLayout lang={lang} title={t('pages.reminders.title')} description={text.intro}>
+<BaseLayout lang={lang} page="reminders" title={t('pages.reminders.title')} description={text.intro}>
   <div class="page-intro">
     <div class="container">
       <h1>{t('pages.reminders.title')}</h1>

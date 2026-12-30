@@ -32,7 +32,7 @@ const sections = [
 const id = Object.fromEntries(sections) as Record<(typeof sections)[number][0], string>;
 ---
 
-<BaseLayout lang={lang} title={text.title} description={text.short.text}>
+<BaseLayout lang={lang} page="privacy" title={text.title} description={text.short.text}>
   <div class="page-intro">
     <div class="container">
       <h1>{text.title}</h1>
