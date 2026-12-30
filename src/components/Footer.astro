@@ -2,7 +2,7 @@
 // Compact footer on navy, two rows:
 // 1. Logo (light version) and tagline on one line; on the right, two short link lines
 //    ("Diseases: Dengue · Zika · Chikungunya", "Tools: …" with every tool in the Tools
-//    page's order, and "About · FAQ · Words to know · Sources · Privacy").
+//    page's order, and "About · FAQ · Words to know · Sources · Feedback · Privacy").
 // 2. A thin light-blue rule, then the disclaimer across the full width.
 // Phones: logo and tagline, then the link lines (wrapping), then the disclaimer.
 import { assetPath, getTagline, localizePath, siteName, useTranslations } from '../i18n';
@@ -25,7 +25,7 @@ const landlordNote = { key: 'landlordNote', href: `${localizePath(lang, getPage(
 const groups = [
   { heading: t('footer.diseasesHeading'), visible: true, links: diseaseKeys.map(link) },
   { heading: t('pages.tools.nav'), visible: true, links: [...toolKeys.map(link), landlordNote] },
-  { heading: t('footer.aboutHeading'), visible: false, links: ['about', 'faq', 'glossary', 'sources', 'privacy'].map(link) },
+  { heading: t('footer.aboutHeading'), visible: false, links: ['about', 'faq', 'glossary', 'sources', 'feedback', 'privacy'].map(link) },
 ];
 ---
 

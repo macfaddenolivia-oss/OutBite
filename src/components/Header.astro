@@ -583,7 +583,7 @@ const menuLabel = (key: string) => (getLocale(lang).messages as Record<string, a
 
   /* Rows: full width, at least 48px tall, with a › on the right. */
   /* At least 48px (not 3rem): at larger text the row grows with its text anyway, and the
-     nine rows still fit the open menu at 768px in Spanish at 130%. */
+     menu scrolls if its rows don't fit the screen. */
   .site-nav > ul > li > a {
     justify-content: space-between;
     gap: var(--space-3);
@@ -857,10 +857,16 @@ const menuLabel = (key: string) => (getLocale(lang).messages as Record<string, a
     :global(html:not(.menu-mode)) .site-nav > ul {
       flex-direction: row;
       flex-wrap: wrap;
-      gap: 0 var(--space-4);
+      gap: 0 var(--space-2);
       max-width: var(--page-width);
       margin-inline: auto;
       padding-inline: var(--gutter);
+    }
+
+    /* Spanish: longer words, so the ten items sit closer to fit on one line (each also
+       has its own side padding). */
+    :global(html:not(.menu-mode):lang(es)) .site-nav > ul {
+      column-gap: 0.125rem;
     }
 
     :global(html:not(.menu-mode)) .site-nav > ul > li {

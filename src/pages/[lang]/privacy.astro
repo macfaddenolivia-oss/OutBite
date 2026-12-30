@@ -23,6 +23,7 @@ const items = text.storage.items as Record<string, string>;
 const sections = [
   ['short', 'short-version'],
   ['counting', 'counting-visits'],
+  ['feedback', 'feedback'],
   ['storage', 'in-your-browser'],
   ['never', 'never'],
   ['links', 'other-sites'],
@@ -75,6 +76,14 @@ const id = Object.fromEntries(sections) as Record<(typeof sections)[number][0], 
         <p class="optout__state" id="optout-state" role="status" data-optout-state data-off={text.counting.stateOff} data-on={text.counting.stateOn} data-blocked={text.counting.blocked}>
         </p>
       </div>
+    </section>
+
+    <section class="psec" id={id.feedback} aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading">{text.feedback.heading}</h2>
+      <ul>{text.feedback.points.map((p: string) => <li>{p}</li>)}</ul>
+      <p>
+        <a href={content.web3formsPrivacyUrl}>{text.feedback.link} <span aria-hidden="true">→</span></a>
+      </p>
     </section>
 
     <section class="psec" id={id.storage} aria-labelledby="storage-heading">

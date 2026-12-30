@@ -229,10 +229,15 @@
       "nav": "About",
       "summary": "Why Outbite exists, who it’s for, how it’s built, and who made it."
     },
+    "feedback": {
+      "title": "Feedback",
+      "nav": "Feedback",
+      "summary": "Tell us what’s helpful, confusing, or missing."
+    },
     "privacy": {
       "title": "Privacy",
       "nav": "Privacy",
-      "summary": "Outbite doesn’t ask for your name, email, or location, and doesn’t use cookies."
+      "summary": "Outbite has no accounts, doesn’t track your location, and doesn’t use cookies."
     },
     "travel": {
       "title": "Traveling soon?",

@@ -1,0 +1,294 @@
+---
+// Feedback form. Text and Spanish, the form's address and its (public) access key:
+// src/content/feedback.json. The form posts to Web3Forms, which emails the message to Outbite.
+// - With JavaScript: sent in the page; the form is replaced by the thank-you box, or an
+//   error with the email address appears and everything typed stays.
+// - Without JavaScript: a plain form post; Web3Forms sends the visitor back to this page at
+//   #sent, where CSS (:target) shows the thank-you box instead of the form. That address
+//   is the public site's, as Web3Forms needs a full one.
+// No cookies, no third-party script, nothing saved on the device.
+import ActionRow from '../../components/ActionRow.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import content from '../../content/feedback.json';
+import { langStaticPaths, localizePath, siteAddress, siteName, useTranslations } from '../../i18n';
+import { getPage } from '../../config/pages';
+
+export function getStaticPaths() {
+  return langStaticPaths();
+}
+
+const { lang } = Astro.params;
+const t = useTranslations(lang);
+const text = (content.text as Record<string, typeof content.text.en>)[lang] ?? content.text.en;
+const { endpoint, accessKey, email } = content.form;
+const path = localizePath(lang, getPage('feedback').path);
+const title = t('pages.feedback.title');
+const [fallbackStart, fallbackEnd] = text.fallback.split('{email}');
+---
+
+<BaseLayout lang={lang} title={title} description={text.intro}>
+  <div class="page-intro">
+    <div class="container">
+      <h1>{title}</h1>
+      <p class="page-intro__lead">{text.intro}</p>
+      <ActionRow lang={lang} listen={false} sharePhonesOnly />
+    </div>
+  </div>
+
+  <div class="container feedback">
+    <div class="fb-done" id="sent" tabindex="-1" data-fb-done>
+      <p class="fb-done__text">{text.success}</p>
+      <p><a class="fb-done__again" href={path} data-fb-again>{text.again}</a></p>
+    </div>
+
+    <form class="fb" action={endpoint} method="post" data-fb data-no-glossary>
+      <p class="fb__health">{text.health}</p>
+
+      <input type="hidden" name="access_key" value={accessKey} />
+      <input type="hidden" name="subject" value={text.subject} />
+      <input type="hidden" name="from_name" value={siteName} />
+      <input type="hidden" name="page" value={`${path} (${lang.toUpperCase()})`} />
+      <input type="hidden" name="redirect" value={`${siteAddress(path)}#sent`} />
+      {/* Web3Forms' spam trap: people never see it; a message with it ticked is dropped. */}
+      <input type="checkbox" name="botcheck" class="fb__trap" style="display: none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="fb__field">
+        <label for="fb-message">{text.message} <span class="fb__note">{text.required}</span></label>
+        <textarea id="fb-message" name="message" rows="7" required aria-describedby="fb-message-error"></textarea>
+        <p class="fb__error" id="fb-message-error" data-fb-message-error hidden>{text.messageMissing}</p>
+      </div>
+
+      <div class="fb__field">
+        <label for="fb-name">{text.name} <span class="fb__note">{text.optional}</span></label>
+        <input id="fb-name" type="text" name="name" autocomplete="name" />
+      </div>
+
+      <div class="fb__field">
+        <label for="fb-email">{text.email} <span class="fb__note">{text.optional}</span></label>
+        <p class="fb__hint" id="fb-email-hint">{text.emailHint}</p>
+        <input id="fb-email" type="email" name="email" autocomplete="email" aria-describedby="fb-email-hint fb-email-error" />
+        <p class="fb__error" id="fb-email-error" data-fb-email-error hidden>{text.emailInvalid}</p>
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-primary" data-fb-send data-sending={text.sending}>{text.send}</button>
+      </div>
+
+      <div role="alert" data-fb-alert>
+        <div class="fb__failed" data-fb-failed hidden>
+          <p><strong>{text.error}</strong></p>
+          <p>{fallbackStart}<a href={`mailto:${email}`}>{email}</a>{fallbackEnd}</p>
+        </div>
+      </div>
+
+      <p class="fb__privacy"><a href={`${localizePath(lang, getPage('privacy').path)}#feedback`}>{text.privacyLink} <span aria-hidden="true">→</span></a></p>
+    </form>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-fb]');
+  const done = document.querySelector<HTMLElement>('[data-fb-done]');
+  if (form && done) {
+    const message = form.querySelector<HTMLTextAreaElement>('#fb-message')!;
+    const email = form.querySelector<HTMLInputElement>('#fb-email')!;
+    const messageError = form.querySelector<HTMLElement>('[data-fb-message-error]')!;
+    const emailError = form.querySelector<HTMLElement>('[data-fb-email-error]')!;
+    const failed = form.querySelector<HTMLElement>('[data-fb-failed]')!;
+    const send = form.querySelector<HTMLButtonElement>('[data-fb-send]')!;
+    const sendLabel = send.textContent ?? '';
+    let busy = false;
+
+    // Our own messages, in the page's language (the browser's follow the browser's).
+    form.noValidate = true;
+    const mark = (field: HTMLElement, error: HTMLElement, bad: boolean) => {
+      error.hidden = !bad;
+      if (bad) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+    };
+    const messageBad = () => !message.value.trim();
+    const emailBad = () => !email.validity.valid;
+    message.addEventListener('input', () => {
+      if (!messageError.hidden) mark(message, messageError, messageBad());
+    });
+    email.addEventListener('input', () => {
+      if (!emailError.hidden) mark(email, emailError, emailBad());
+    });
+
+    // aria-disabled, not disabled: the button keeps keyboard focus while sending.
+    const setBusy = (on: boolean) => {
+      busy = on;
+      send.textContent = on ? (send.dataset.sending ?? sendLabel) : sendLabel;
+      if (on) send.setAttribute('aria-disabled', 'true');
+      else send.removeAttribute('aria-disabled');
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      failed.hidden = true;
+      mark(message, messageError, messageBad());
+      mark(email, emailError, emailBad());
+      const firstBad = messageBad() ? message : emailBad() ? email : null;
+      if (firstBad) {
+        firstBad.focus();
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form));
+      delete data.redirect; // only for sending without JavaScript
+      for (const key of ['name', 'email']) if (!String(data[key]).trim()) delete data[key];
+      setBusy(true);
+      let sent = false;
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 20000);
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+          signal: stop.signal,
+        });
+        sent = response.ok && (await response.json()).success === true;
+      } catch {
+        // No connection, blocked, timed out, or an unreadable answer: the error below.
+      }
+      clearTimeout(timer);
+      setBusy(false);
+      if (sent) {
+        form.reset();
+        form.hidden = true;
+        done.classList.add('is-shown');
+        done.focus(); // screen readers read the thank-you
+      } else {
+        failed.hidden = false;
+        failed.scrollIntoView({ block: 'nearest' });
+      }
+    });
+
+    done.querySelector('[data-fb-again]')?.addEventListener('click', (event) => {
+      if (!form.hidden) return; // arrived at #sent: the link reloads the page
+      event.preventDefault();
+      done.classList.remove('is-shown');
+      form.hidden = false;
+      message.focus();
+    });
+  }
+</script>
+
+<style>
+  .feedback {
+    padding-block: var(--space-2) var(--section-gap);
+  }
+
+  .fb,
+  .fb-done {
+    max-width: var(--content-width);
+    margin-top: var(--space-4);
+    padding: var(--pad-box-lg);
+    border-top: 4px solid var(--color-rule);
+    background: var(--color-surface);
+  }
+
+  .fb {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .fb[hidden],
+  .fb-done,
+  .fb-done:target ~ .fb {
+    display: none;
+  }
+
+  .fb-done:target,
+  .fb-done.is-shown {
+    display: block;
+    background: var(--color-surface-tint);
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  }
+
+  .feedback p {
+    margin: 0;
+  }
+
+  .fb-done__text {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-strong);
+  }
+
+  .fb-done__again,
+  .fb__privacy a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-height: var(--tap-target);
+  }
+
+  .fb__health {
+    padding: var(--pad-box);
+    background: var(--color-callout-bg);
+    color: var(--color-callout-text);
+  }
+
+  .fb__field {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .fb__field label {
+    font-weight: var(--weight-strong);
+  }
+
+  .fb__note {
+    font-weight: var(--weight-regular);
+  }
+
+  .fb__hint {
+    font-size: var(--text-sm);
+  }
+
+  .fb__field input,
+  .fb__field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--tap-target);
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid var(--color-rule);
+    border-radius: var(--radius-sm);
+    background: var(--color-field-bg);
+    color: var(--color-field-text);
+    font: inherit;
+  }
+
+  .fb__field textarea {
+    display: block;
+    min-height: 11rem;
+    resize: vertical;
+  }
+
+  .fb__field [aria-invalid='true'] {
+    border-color: var(--color-warning-text);
+  }
+
+  .fb__error {
+    color: var(--color-warning-text);
+    font-weight: var(--weight-strong);
+  }
+
+  .fb__failed {
+    padding: var(--pad-box);
+    border: 2px solid var(--color-warning-text);
+  }
+
+  /* Inline, so the full stop stays with the address; the padding makes the tap area 44px. */
+  .fb__failed a {
+    padding-block: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+
+  .btn[aria-disabled='true'] {
+    cursor: progress;
+    opacity: 0.7;
+  }
+</style>

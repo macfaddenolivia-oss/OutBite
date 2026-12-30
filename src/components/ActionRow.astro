@@ -18,14 +18,18 @@ import { getLocale, useTranslations } from '../i18n';
 
 interface Props {
   lang: string;
+  /** Set to false for no Listen button (the Feedback page, which is a form). */
+  listen?: boolean;
+  /** Share on phones only; computers get just Copy link (the Feedback page). */
+  sharePhonesOnly?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, listen = true, sharePhonesOnly = false } = Astro.props;
 const t = useTranslations(lang);
 const htmlLang = getLocale(lang).meta.htmlLang;
 const SIZES = ['100', '115', '130'] as const;
 ---
 
-<div class="action-row" data-action-row data-lang={htmlLang} role="group" aria-label={t('actions.groupLabel')}>
+<div class="action-row" data-action-row data-lang={htmlLang} data-listen-off={!listen || undefined} data-share-phones-only={sharePhonesOnly || undefined} role="group" aria-label={t('actions.groupLabel')}>
   <div class="action-row__main">
     <button type="button" class="action-btn action-btn--listen" data-listen hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"></path><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
@@ -97,7 +101,8 @@ const SIZES = ['100', '115', '130'] as const;
     const status = $<HTMLElement>('[data-copy-status]');
     const canShare = typeof navigator.share === 'function';
     const canCopy = !!navigator.clipboard?.writeText;
-    share.hidden = !canShare;
+    const phonesOnly = row.hasAttribute('data-share-phones-only');
+    share.hidden = !canShare || (phonesOnly && !phone && canCopy);
     copy.hidden = !canCopy || (canShare && phone);
     share.addEventListener('click', () => {
       navigator.share({ title: document.title, url }).catch(() => {
@@ -135,7 +140,7 @@ const SIZES = ['100', '115', '130'] as const;
     const listen = $<HTMLButtonElement>('[data-listen]');
     const pause = $<HTMLButtonElement>('[data-pause]');
     const stop = $<HTMLButtonElement>('[data-stop]');
-    const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+    const synth = 'speechSynthesis' in window && !row.hasAttribute('data-listen-off') ? window.speechSynthesis : null;
     const prefix = lang.slice(0, 2).toLowerCase();
     const voiceFor = () => {
       const voices = synth?.getVoices() ?? [];

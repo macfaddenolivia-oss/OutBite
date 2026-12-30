@@ -35,6 +35,7 @@ export const pages: PageDef[] = [
   { key: 'chikungunya', path: 'chikungunya/', phase: 4, group: 'disease', review: 'diseases.json' },
   { key: 'faq', path: 'faq/', group: 'info', review: 'faq.json' },
   { key: 'about', path: 'about/', group: 'info', review: 'about.json' },
+  { key: 'feedback', path: 'feedback/', group: 'info', review: 'feedback.json' },
   { key: 'privacy', path: 'privacy/', group: 'info', review: 'privacy.json' },
   { key: 'glossary', path: 'glossary/', group: 'info', review: 'glossary.json' },
 ];
@@ -45,7 +46,7 @@ export const diseaseKeys = ['dengue', 'zika', 'chikungunya'] as const;
 /** The tools, in page order (Tools page groups and footer). */
 export const toolKeys = pages.filter((p) => p.group === 'tool').map((p) => p.key);
 
-export const mainNavKeys = ['howItSpreads', 'protect', 'community', 'nearMe', 'travel', 'tools', 'detective', 'sources'];
+export const mainNavKeys = ['howItSpreads', 'protect', 'community', 'nearMe', 'travel', 'tools', 'detective', 'sources', 'feedback'];
 
 export function getPage(key: string): PageDef {
   const page = pages.find((p) => p.key === key);

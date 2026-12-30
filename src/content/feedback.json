@@ -1,0 +1,51 @@
+{
+  "id": "feedback",
+  "lastReviewed": "2026-12-30",
+  "form": {
+    "endpoint": "https://api.web3forms.com/submit",
+    "accessKey": "469f1dfc-a8fe-456c-ba27-05033ef3cff9",
+    "email": "feedback@outbite.org"
+  },
+  "text": {
+    "en": {
+      "intro": "Tell us what’s helpful, confusing, or missing. We read every message.",
+      "health": "Please don’t include personal health details. If you feel sick, contact a doctor or clinic; in an emergency, call 911.",
+      "subject": "Outbite feedback (EN)",
+      "message": "Your message",
+      "required": "(required)",
+      "name": "Name",
+      "optional": "(optional)",
+      "email": "Email",
+      "emailHint": "Only if you’d like a reply.",
+      "privacyLink": "How we handle your feedback",
+      "send": "Send feedback",
+      "sending": "Sending…",
+      "messageMissing": "Please write a message first.",
+      "emailInvalid": "Please check the email address, or leave it blank.",
+      "success": "Thank you! Your message was sent.",
+      "again": "Send another message",
+      "error": "Sorry, your message wasn’t sent. Please try again.",
+      "fallback": "You can also email {email}."
+    },
+    "es": {
+      "intro": "Cuéntanos qué te ayuda, qué te confunde o qué falta. Leemos todos los mensajes.",
+      "health": "Por favor, no incluyas detalles personales de salud. Si te sientes mal, comunícate con un médico o una clínica; en una emergencia, llama al 911.",
+      "subject": "Outbite feedback (ES)",
+      "message": "Tu mensaje",
+      "required": "(obligatorio)",
+      "name": "Nombre",
+      "optional": "(opcional)",
+      "email": "Correo electrónico",
+      "emailHint": "Solo si quieres que te respondamos.",
+      "privacyLink": "Qué hacemos con tus comentarios",
+      "send": "Enviar comentarios",
+      "sending": "Enviando…",
+      "messageMissing": "Escribe un mensaje primero.",
+      "emailInvalid": "Revisa el correo electrónico o deja el espacio en blanco.",
+      "success": "¡Gracias! Tu mensaje se envió.",
+      "again": "Enviar otro mensaje",
+      "error": "Lo sentimos, tu mensaje no se envió. Inténtalo de nuevo.",
+      "fallback": "También puedes escribir a {email}."
+    }
+  }
+}

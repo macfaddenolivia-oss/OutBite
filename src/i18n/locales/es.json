@@ -231,10 +231,15 @@
       "nav": "Sobre nosotros",
       "summary": "Por qué existe Outbite, para quién es, cómo se hace y quién lo hizo."
     },
+    "feedback": {
+      "title": "Comentarios",
+      "nav": "Comentarios",
+      "summary": "Cuéntanos qué te ayuda, qué te confunde o qué falta."
+    },
     "privacy": {
       "title": "Privacidad",
       "nav": "Privacidad",
-      "summary": "Outbite no te pide tu nombre, correo ni ubicación, y no usa cookies."
+      "summary": "Outbite no tiene cuentas, no rastrea tu ubicación y no usa cookies."
     },
     "travel": {
       "title": "¿Vas a viajar pronto?",

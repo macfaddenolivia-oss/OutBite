@@ -1,11 +1,12 @@
 {
   "id": "privacy",
   "lastReviewed": "2026-10-20",
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-30",
   "claims": {
     "noCookies": true
   },
   "goatcounterPrivacyUrl": "https://www.goatcounter.com/help/privacy",
+  "web3formsPrivacyUrl": "https://web3forms.com/privacy",
   "storageKeys": [
     {
       "key": "outbite.checklist.",
@@ -34,7 +35,7 @@
       "jumpLabel": "On this page",
       "short": {
         "heading": "The short version",
-        "text": "Outbite doesn’t ask for your name, email, or location, and doesn’t use cookies. We count visits in a way that doesn’t identify you."
+        "text": "Outbite has no accounts, doesn’t ask for your location, and doesn’t use cookies. Your name and email are optional, and only on the Feedback page. We count visits in a way that doesn’t identify you."
       },
       "counting": {
         "heading": "Counting visits",
@@ -53,6 +54,16 @@
         "stateOn": "Your visits are counted on this device, as described above.",
         "blocked": "This browser doesn’t allow saving this choice, so it can’t be turned on here."
       },
+      "feedback": {
+        "heading": "Feedback you send",
+        "points": [
+          "Feedback you send through the form on the Feedback page goes to Outbite by email through a service called Web3Forms.",
+          "Your name and email are optional.",
+          "We use your feedback only to read it and reply to you.",
+          "Web3Forms stores a copy of each message, for up to three years by default. It may also store your IP address, your browser type, the time you sent it, and the page you sent it from."
+        ],
+        "link": "Web3Forms’ privacy policy"
+      },
       "storage": {
         "heading": "What stays in your browser",
         "intro": "A few tools remember your choices with your browser’s storage (localStorage). Here is everything Outbite saves:",
@@ -69,7 +80,7 @@
       "never": {
         "heading": "What we never do",
         "points": [
-          "Outbite has no accounts and no forms.",
+          "Outbite has no accounts. The only form that sends anything is the one on the Feedback page.",
           "Outbite doesn’t track your location. The place picker works only in your browser, and nothing you pick is saved or sent.",
           "Outbite has no ads and never sells data.",
           "Copy buttons only copy text to your clipboard.",
@@ -93,7 +104,7 @@
       "jumpLabel": "En esta página",
       "short": {
         "heading": "En resumen",
-        "text": "Outbite no te pide tu nombre, correo ni ubicación, y no usa cookies. Contamos las visitas de una forma que no te identifica."
+        "text": "Outbite no tiene cuentas, no te pide tu ubicación y no usa cookies. Tu nombre y tu correo son opcionales, y solo en la página de Comentarios. Contamos las visitas de una forma que no te identifica."
       },
       "counting": {
         "heading": "Cómo contamos las visitas",
@@ -112,6 +123,16 @@
         "stateOn": "Tus visitas se cuentan en este dispositivo, como se explica arriba.",
         "blocked": "Este navegador no permite guardar esta opción, así que no se puede activar aquí."
       },
+      "feedback": {
+        "heading": "Los comentarios que envías",
+        "points": [
+          "Los comentarios que envías con el formulario de la página de Comentarios le llegan a Outbite por correo electrónico a través de un servicio llamado Web3Forms.",
+          "Tu nombre y tu correo son opcionales.",
+          "Usamos tus comentarios solo para leerlos y responderte.",
+          "Web3Forms guarda una copia de cada mensaje, por hasta tres años de forma predeterminada. También puede guardar tu dirección IP, el tipo de navegador, la hora en que lo enviaste y la página desde donde lo enviaste."
+        ],
+        "link": "Política de privacidad de Web3Forms"
+      },
       "storage": {
         "heading": "Lo que se queda en tu navegador",
         "intro": "Algunas herramientas recuerdan tus opciones con el almacenamiento de tu navegador (localStorage). Esto es todo lo que guarda Outbite:",
@@ -128,7 +149,7 @@
       "never": {
         "heading": "Lo que nunca hacemos",
         "points": [
-          "Outbite no tiene cuentas ni formularios.",
+          "Outbite no tiene cuentas. El único formulario que envía algo es el de la página de Comentarios.",
           "Outbite no rastrea tu ubicación. El selector de lugar funciona solo en tu navegador, y nada de lo que eliges se guarda ni se envía.",
           "Outbite no tiene anuncios y nunca vende datos.",
           "Los botones de copiar solo copian texto a tu portapapeles.",

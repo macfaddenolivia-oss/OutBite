@@ -51,6 +51,10 @@
         "heading": "Independent",
         "text": "Outbite is an independent project. It is not an official project of CDC, any government agency, or Northeastern University. It has no ads and no outside funding."
       },
+      "feedback": {
+        "question": "Have feedback?",
+        "link": "We’d love to hear from you."
+      },
       "linksLabel": "More about Outbite",
       "license": "Text and drawings: CC BY 4.0. Code: MIT."
     },
@@ -87,6 +91,10 @@
       "independent": {
         "heading": "Independiente",
         "text": "Outbite es un proyecto independiente. No es un proyecto oficial de los CDC, de ninguna agencia del gobierno ni de Northeastern University. No tiene anuncios ni financiamiento externo."
+      },
+      "feedback": {
+        "question": "¿Tienes comentarios?",
+        "link": "Nos encantaría saber qué piensas."
       },
       "linksLabel": "Más sobre Outbite",
       "license": "Textos y dibujos: CC BY 4.0. Código: MIT."

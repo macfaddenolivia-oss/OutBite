@@ -2,8 +2,8 @@
 // About Outbite. Text and Spanish: src/content/about.json ("Why" facts checked against
 // CDC only, with sources). Sections: Why Outbite exists, Who it's for, How it's built
 // (a short version of the Sources page, ending with the same two review lines as Sources), Who made it (Northeastern University named in text only:
-// no logos, colors or other branding), Independent; then the
-// links to Sources, Privacy and FAQ, and the license line. The site disclaimer comes first,
+// no logos, colors or other branding), Independent; then a line
+// linking to Feedback, the links to Sources, Privacy and FAQ, and the license line. The site disclaimer comes first,
 // under the intro.
 import ActionRow from '../../components/ActionRow.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -76,6 +76,10 @@ const [madeStart, madeAfter] = text.made.text.split(text.made.nameText);
       <p>{text.independent.text}</p>
     </section>
 
+    <p class="about__feedback">
+      {text.feedback.question} <a href={href('feedback')}>{text.feedback.link}</a>
+    </p>
+
     <nav class="about__links" aria-label={text.linksLabel}>
       <ul>
         {
@@ -121,6 +125,17 @@ const [madeStart, madeAfter] = text.made.text.split(text.made.nameText);
   }
 
   .asec__more {
+    font-weight: var(--weight-strong);
+  }
+
+  .about__feedback {
+    margin: var(--space-4) 0 0;
+  }
+
+  .about__feedback a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
     font-weight: var(--weight-strong);
   }
 
